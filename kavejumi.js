@@ -23,9 +23,18 @@ function topKavetaji(maksas) {
 }
 
 function formatetEur(centi) {
-  const eiro = Math.floor(centi / 100);
-  const c = String(centi % 100).padStart(2, "0");
-  return `${eiro},${c} €`;
+  // Negatīvai summai saglabā mīnusa zīmi.
+  const zime = centi < 0 ? "-" : "";
+
+  // Eiro un centu daļas aprēķina no summas bez zīmes.
+  const summa = Math.abs(centi);
+  const eiro = Math.floor(summa / 100);
+
+  // Atlikušo centu daļu pieraksta ar diviem cipariem.
+  const c = String(summa % 100).padStart(2, "0");
+
+  // Pievieno zīmi: piemēram, -150 centi kļūst par "-1,50 €".
+  return `${zime}${eiro},${c} €`;
 }
 
 function kopsavilkums(maksas) {

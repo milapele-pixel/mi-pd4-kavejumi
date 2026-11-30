@@ -29,10 +29,15 @@ function formatetEur(centi) {
 }
 
 function kopsavilkums(maksas) {
-  if (!maksas) {
+  // Ja maksas nav padotas vai masīvs ir tukšs, kavējumu nav.
+  if (!maksas || maksas.length === 0) {
     return "Nav kavējumu";
   }
+
+  // Saskaita visas masīvā esošās maksas centos, sākot ar 0.
   const kopa = maksas.reduce((a, b) => a + b, 0);
+
+  // Atgriež kavējumu skaitu un kopējo summu eiro formātā.
   return `${maksas.length} kavējumi, kopā ${formatetEur(kopa)}`;
 }
 

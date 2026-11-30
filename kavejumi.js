@@ -50,4 +50,36 @@ function kopsavilkums(maksas) {
   return `${maksas.length} kavējumi, kopā ${formatetEur(kopa)}`;
 }
 
-module.exports = { kavetasDienas, maksaCenti, nedelasDiena, topKavetaji, formatetEur, kopsavilkums };
+
+// Skaita kavētās dienas bez svētdienām un svētkiem.
+function kavetasDarbaDienas(termins, atdots, pirmaDiena = 3, svetki = []) {
+  // Ja kavējuma nav, atgriež 0.
+  if (atdots <= termins) {
+    return 0;
+  }
+
+  // Izveido svētku kopu bez atkārtojumiem.
+  const svetkuDienas = new Set(svetki);
+  let skaits = 0;
+
+  // Pārbauda dienas pēc termiņa līdz atdošanai ieskaitot.
+  for (let diena = termins + 1; diena <= atdots; diena++) {
+    // Ieskaita dienu, ja tā nav svētdiena vai svētki.
+    if (nedelasDiena(diena, pirmaDiena) !== 6 && !svetkuDienas.has(diena)) {
+      skaits++;
+    }
+  }
+
+  // Atgriež saskaitītās dienas.
+  return skaits;
+}
+
+module.exports = {
+  kavetasDienas,
+  maksaCenti,
+  nedelasDiena,
+  topKavetaji,
+  formatetEur,
+  kopsavilkums,
+  kavetasDarbaDienas
+};
